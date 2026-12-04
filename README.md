@@ -1,6 +1,34 @@
 # Risk Based Loan Pricing Engine
 
-This project implements the supplied AI loan pricing assignment as a reproducible Python application. It loads the six Excel sheets into a constrained SQLite database, validates the data, creates a point-in-time modeling population, trains and calibrates a probability-of-default model, assigns risk tiers, builds a relative rate benchmark, performs group monitoring, and exposes the results through a Streamlit dashboard.
+An end-to-end Python and Streamlit prototype for loan-risk modeling and relative rate benchmarking. It validates relational data in SQLite, builds a point-in-time modeling population, trains and calibrates a probability-of-default model, assigns risk tiers, audits missingness, and presents the results in an interactive dashboard.
+
+> **Demo data:** The bundled loan records are synthetic demonstration data, not real borrower records. This is a development prototype, not a lending decision system.
+
+## Dashboard preview
+
+![Executive overview showing portfolio, default, and model metrics](docs/images/dashboard-overview.png)
+
+![Missing-data dashboard showing completeness and informative-missingness diagnostics](docs/images/dashboard-missing-data.png)
+
+## Results at a glance
+
+Metrics from the bundled demonstration run:
+
+| Eligible loans | Observed defaults | Test AUC | Gini | Field completeness |
+| ---: | ---: | ---: | ---: | ---: |
+| 37,491 | 1,117 | 0.661 | 0.322 | 85.0% |
+
+The target is a point-in-time 91+ days-past-due flag, not a fully observed 6- or 12-month default outcome. The pricing output is a relative benchmark, not a profit-optimal rate recommendation. See the [model card](docs/MODEL_CARD.md) for scope and limitations.
+
+## What this project demonstrates
+
+- Relational data validation and explicit SQLite schema constraints.
+- Point-in-time feature controls, borrower-level train/test separation, model comparison, and probability calibration.
+- Risk-tier assignment and a relative rate benchmark with zero-rate contracts reviewed separately.
+- Missing-data completeness grading, informative-missingness tests, and post-model group monitoring.
+- An interactive dashboard with model diagnostics, a borrower simulator, and a scored-loan explorer.
+
+**Stack:** Python, pandas, scikit-learn, SQLite, Streamlit.
 
 ## Why the workflow uses this order
 
@@ -142,8 +170,7 @@ Both reports are written by every full pipeline run. To rebuild them from the da
 is already on disk, without the source workbook:
 
 ```cmd
-python scripts
-efresh_missing_data_reports.py
+python scripts\refresh_missing_data_reports.py
 ```
 
 ## Relative pricing definition
