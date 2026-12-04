@@ -1,0 +1,77 @@
+{
+  "selected_model": "Logistic regression",
+  "test_metrics": {
+    "roc_auc": 0.6609837732883362,
+    "gini": 0.3219675465766725,
+    "average_precision": 0.07373115347288761,
+    "brier_score": 0.0284473823262282,
+    "log_loss": 0.12767030595059126
+  },
+  "risk_thresholds": {
+    "low_to_medium": 0.0302992007367345,
+    "medium_to_high": 0.04832500702187246
+  },
+  "population": {
+    "observation_cutoff": "2026-06-29",
+    "latest_eligible_disbursement": "2026-03-31",
+    "eligible_products": [
+      "Consumers Goods"
+    ],
+    "total_target_rows": 89980,
+    "eligible_rows": 37491,
+    "eligible_defaults": 1117,
+    "eligible_default_rate": 0.029793817182790536
+  },
+  "settings": {
+    "observation_days": 90,
+    "minimum_defaults_per_product": 20,
+    "score_min": 1.0,
+    "score_max": 850.0,
+    "dbr_min": 0.0,
+    "dbr_max": 100.0,
+    "low_risk_quantile": 0.6,
+    "high_risk_quantile": 0.9,
+    "pricing_tolerance_pp": 5.0,
+    "minimum_rate_card_rows": 100,
+    "minimum_fairness_group_size": 100,
+    "parsimony_auc_tolerance": 0.01,
+    "random_state": 42
+  },
+  "database_load": {
+    "source_file": "Loan_Pricing_Relational_2026H1(1).xlsx",
+    "source_counts": {
+      "loans": 97429,
+      "contract_terms": 96730,
+      "repayment_status": 89980,
+      "client_income": 31560,
+      "client_behavior": 31234,
+      "bureau_score": 27676
+    },
+    "canonical_counts": {
+      "loans": 97428,
+      "contract_terms": 96730,
+      "repayment_status": 89980,
+      "client_income": 31560,
+      "client_behavior": 31234,
+      "bureau_score": 27676,
+      "borrower_identity": 48218
+    },
+    "load_issues": [
+      {
+        "table_name": "loans",
+        "issue_type": "missing_primary_key",
+        "severity": "Critical",
+        "row_count": 1,
+        "details": "Rows without loan_id were quarantined from canonical tables."
+      }
+    ],
+    "database_path": "/workspace/scratch/cb7c1dd6fe6b/loan_pricing_project/database/loan_pricing.db"
+  },
+  "limitations": [
+    "The supplied target is a point-in-time 91+ DPD flag, not a fully observed 6- or 12-month default outcome.",
+    "Only products with enough observed defaults are included in model development.",
+    "DBR values outside 0 to 100 are treated as missing because the source appears to mix units.",
+    "Zero-rate contracts are excluded from rate-card construction and reviewed separately.",
+    "Protected attributes were not supplied, so complete protected-group fairness verification is not possible."
+  ]
+}

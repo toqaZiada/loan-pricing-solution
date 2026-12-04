@@ -1,0 +1,5 @@
+Copy the supplied Excel workbook into this folder before rerunning the pipeline.
+
+Expected example filename:
+Loan_Pricing_Relational_2026H1.xlsx
+

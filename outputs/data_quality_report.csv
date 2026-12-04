@@ -1,0 +1,13 @@
+category,check,value,status,explanation
+Relational load,missing_primary_key,1.0,Critical,Rows without loan_id were quarantined from canonical tables.
+Population,Loans with target,89980.0,Info,Rows joined to repayment status.
+Target,Defaults,1117.0,Warning,The outcome is highly imbalanced.
+Target,Default rate,0.012413869748833075,Warning,AUC must be accompanied by precision-recall and calibration metrics.
+Target,Default flag equals DPD >= 91,89980.0,Critical,The label is a delinquency snapshot and requires a mature observation window.
+Feature,Credit score missing or invalid,44652.0,Warning,Invalid values are converted to missing before model preprocessing.
+Feature,DBR outside 0 to 100 or missing,81796.0,Critical,DBR appears to contain mixed units and is not rescaled automatically.
+Feature,Future bureau score suppressed,628.0,Critical,Scores dated after application are excluded to prevent temporal leakage.
+Pricing,Zero-rate contracts,46225.0,Warning,Zero-rate contracts are reported separately until promotional status is confirmed.
+Coverage,Rows missing income record,23689.0,Warning,Missing values are preserved and handled inside the model pipeline.
+Coverage,Rows missing behavior record,23473.0,Warning,Confirm that prior_contracts was measured at application time.
+Coverage,Rows missing usable bureau score,41006.0,Warning,Includes missing and future-dated scores.

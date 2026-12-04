@@ -1,0 +1,114 @@
+# Theme for the risk-based loan pricing dashboard.
+#
+# Colors are kept in this file rather than in CSS injected from the app so the
+# palette applies consistently to every widget, table and chart, and survives
+# Streamlit upgrades.
+#
+# The categorical chart palette below was validated for colour-vision
+# deficiency separation and surface contrast in both light and dark mode.
+# Status colours (green / yellow / orange / red) are reserved for state --
+# risk tier, pricing status, data quality -- and are never reused as a series
+# colour. Every status colour is always paired with a visible label.
+
+[theme]
+base = "light"
+
+font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 14
+baseFontWeight = 400
+codeFontSize = "13px"
+headingFontSizes = ["28px", "21px", "17px", "15px", "14px", "13px"]
+headingFontWeights = [700, 600, 600, 600, 500, 500]
+linkUnderline = false
+
+baseRadius = "8px"
+buttonRadius = "8px"
+showWidgetBorder = true
+showSidebarBorder = true
+
+# Reserved status palette (identical in both modes so a state never changes hue).
+greenColor = "#0ca30c"
+yellowColor = "#fab219"
+orangeColor = "#ec835a"
+redColor = "#d03b3b"
+blueColor = "#3b82f6"
+violetColor = "#8b5cf6"
+grayColor = "#64748b"
+
+# Fixed series order. Slots are assigned in order and never cycled.
+chartCategoricalColors = [
+  "#3b82f6",
+  "#ea580c",
+  "#0d9488",
+  "#8b5cf6",
+  "#65a30d",
+  "#ec4899",
+  "#0284c7",
+  "#e11d48",
+]
+
+[theme.light]
+primaryColor = "#2563eb"
+backgroundColor = "#f6f7fb"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#0f172a"
+linkColor = "#1d4ed8"
+borderColor = "#e2e8f0"
+codeTextColor = "#334155"
+codeBackgroundColor = "#f1f5f9"
+dataframeBorderColor = "#e2e8f0"
+dataframeHeaderBackgroundColor = "#f1f5f9"
+chartSequentialColors = [
+  "#eff6ff",
+  "#dbeafe",
+  "#bfdbfe",
+  "#93c5fd",
+  "#60a5fa",
+  "#3b82f6",
+  "#2563eb",
+  "#1d4ed8",
+  "#1e40af",
+  "#1e3a8a",
+]
+
+[theme.light.sidebar]
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f5f9"
+codeBackgroundColor = "#f1f5f9"
+textColor = "#0f172a"
+borderColor = "#e2e8f0"
+primaryColor = "#2563eb"
+
+[theme.dark]
+primaryColor = "#60a5fa"
+backgroundColor = "#0e1424"
+secondaryBackgroundColor = "#182034"
+textColor = "#e8eefc"
+linkColor = "#93c5fd"
+borderColor = "#2b364f"
+codeTextColor = "#cbd5e1"
+codeBackgroundColor = "#182034"
+dataframeBorderColor = "#2b364f"
+dataframeHeaderBackgroundColor = "#182034"
+chartSequentialColors = [
+  "#172554",
+  "#1e3a8a",
+  "#1e40af",
+  "#1d4ed8",
+  "#2563eb",
+  "#3b82f6",
+  "#60a5fa",
+  "#93c5fd",
+  "#bfdbfe",
+  "#dbeafe",
+]
+
+[theme.dark.sidebar]
+backgroundColor = "#0a0f1c"
+secondaryBackgroundColor = "#182034"
+codeBackgroundColor = "#182034"
+textColor = "#e8eefc"
+borderColor = "#2b364f"
+primaryColor = "#60a5fa"

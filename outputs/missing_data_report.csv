@@ -1,0 +1,18 @@
+column,role,rows,present_rows,missing_rows,missing_rate,completeness,nature,status,treatment
+dbr,Model feature,37491,3465,34026,0.9075778186764824,0.09242218132351765,Data gap or value rejected by a validity rule,Critical,Values outside 0 to 100 are treated as missing because the source mixes units. Median imputation plus a missing indicator inside the model pipeline.
+employment_type,Monitoring attribute,37491,15975,21516,0.5738977354565096,0.4261022645434904,Data gap,Critical,"Never used as a model input, so an empty value cannot change a PD score. Reported as an explicit Missing group in the fairness audit."
+pricing_gap_pp,Pricing field,37491,19232,18259,0.4870235523192233,0.5129764476807768,Missing by design,By design,"Undefined when there is no positive contractual rate to compare against. Left empty on purpose and excluded from every gap average, because filling it with zero would understate the reported gap."
+credit_score,Model feature,37491,23089,14402,0.3841455282601158,0.6158544717398842,Data gap or value rejected by a validity rule,Critical,"Values outside the accepted score range are set to missing, then imputed with the training median inside the model pipeline. A missing indicator is added so the model can learn from the absence itself."
+iscore,Model feature,37491,23286,14205,0.3788909338241178,0.6211090661758822,Data gap or value rejected by a validity rule,Critical,"Bureau scores dated after the application are suppressed to prevent temporal leakage, then median imputed with a missing indicator."
+income_band,Model feature,37491,33158,4333,0.11557440452375237,0.8844255954762477,Data gap,Warning,Imputed with the most frequent training band inside the model pipeline. Bands never seen in training are encoded as all-zero rather than rejected.
+prior_contracts,Model feature,37491,35754,1737,0.04633111946867248,0.9536688805313275,Data gap or value rejected by a validity rule,Info,Negative counts are set to missing. Median imputation plus a missing indicator inside the model pipeline.
+cust_id,Identifier,37491,37491,0,0.0,1.0,Data gap,Complete,Keeps one borrower inside a single split. A missing customer identifier would break group-aware splitting.
+default_flag,Outcome,37491,37491,0,0.0,1.0,Data gap,Complete,Loans without a repayment outcome are removed before model development.
+interest_rate,Pricing field,37491,37491,0,0.0,1.0,Data gap,Complete,A contract with no rate cannot be benchmarked. It is excluded from rate-card construction and reported under a separate pricing status.
+loan_id,Identifier,37491,37491,0,0.0,1.0,Data gap,Complete,Rows without a loan identifier are quarantined during the relational load.
+loan_purpose,Monitoring attribute,37491,37491,0,0.0,1.0,Data gap,Complete,Selects the comparable cohort for the rate card. Loans without a purpose fall back to the global reference cohort.
+loan_term_months,Model feature,37491,37491,0,0.0,1.0,Data gap or value rejected by a validity rule,Complete,Non-positive terms are set to missing. Median imputation plus a missing indicator inside the model pipeline.
+pd_score,Outcome,37491,37491,0,0.0,1.0,Data gap,Complete,Produced for every loan in the model population.
+recommended_rate,Pricing field,37491,37491,0,0.0,1.0,Data gap,Complete,Produced for every scored loan from the relative rate card.
+region,Monitoring attribute,37491,37491,0,0.0,1.0,Data gap,Complete,Never used as a model input. Reported as an explicit Missing group in the fairness audit so the gap cannot hide inside another group.
+risk_tier,Outcome,37491,37491,0,0.0,1.0,Data gap,Complete,Derived from the PD score using validation cutoffs frozen before test evaluation.
